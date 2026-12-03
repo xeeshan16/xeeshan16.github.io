@@ -126,3 +126,15 @@ export const recognition = {
   ],
   education: { degree: 'B.Tech, Mechanical Engineering', school: 'Galgotias University', year: '2019' },
 };
+
+// Articles published elsewhere (Medium, etc.), newest first. Shown in the "Writing" section on the home page.
+export const writing: { title: string; summary: string; platform: string; date: string; readTime: string; url: string }[] = [
+  {
+    title: "Virtual Threads Didn't Fix Your Bottleneck. They Moved It.",
+    summary: 'What changed between Java 21 and Java 25 LTS, what still pins, the ThreadLocal trap, and a production rollout checklist.',
+    platform: 'Medium',
+    date: 'Dec 2026',
+    readTime: '8 min read',
+    url: 'https://medium.com/@zeeshanimdad1614/virtual-threads-didnt-fix-your-bottleneck-they-moved-it-78305d0b34e6',
+  },
+];

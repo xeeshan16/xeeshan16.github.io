@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Metrics from '../components/Metrics.astro';
 import CopyEmail from '../components/CopyEmail.astro';
-import { profile, about, highlights, experience, principles, skills, certifications, recognition } from '../data/profile';
+import { profile, about, highlights, experience, principles, skills, certifications, recognition, writing } from '../data/profile';
 import { diagrams } from '../data/architecture';
 import { readingMinutes, storyCount } from '../lib/case-study';
 
@@ -107,6 +107,25 @@ const hasCv = fs.existsSync(path.join(process.cwd(), 'public', profile.cvFile));
               {w.data.metrics[0] ? <><b>{w.data.metrics[0].value}</b> {w.data.metrics[0].label}</> : (w.data.highlight ?? w.data.summary)}
             </span>
             <span class="more-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="writing" label="Writing">
+    <ul class="more writing">
+      {writing.map((a, i) => (
+        <li>
+          <a href={a.url} target="_blank" rel="noopener" data-goatcounter-click={`article-${a.platform.toLowerCase()}`} data-goatcounter-title={a.title}>
+            <span class="more-idx">{String(i + 1).padStart(2, '0')}</span>
+            <span class="more-main">
+              <span class="eyebrow more-meta">{a.platform} · {a.date}</span>
+              <span class="more-title">{a.title}</span>
+            </span>
+            <span class="more-metric">{a.summary} <span class="read-time">{a.readTime}</span></span>
+            <span class="more-arrow" aria-hidden="true">↗</span>
+            <span class="sr-only">(opens on {a.platform})</span>
           </a>
         </li>
       ))}
@@ -309,6 +328,9 @@ const hasCv = fs.existsSync(path.join(process.cwd(), 'public', profile.cvFile));
   .more-title { font-family: var(--font-display); font-variation-settings: 'wdth' 106; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
   .more-metric { font-size: 0.875rem; color: var(--muted); line-height: 1.35; }
   .more-metric b { font-family: var(--font-display); color: var(--fg); font-variant-numeric: tabular-nums; }
+  .writing { border-top: 1px solid var(--rule); }
+  .read-time { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.75rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .more-arrow { color: var(--muted); transition: transform .15s, color .15s; }
   .more a:hover .more-arrow { color: var(--accent); transform: translateX(3px); }
   @media (max-width: 700px) {
